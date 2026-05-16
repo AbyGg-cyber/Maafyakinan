@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Kinan 💗</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }body {
+  background: linear-gradient(to bottom, #ffd6e7, #fff0f5);
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ff4f8b;
+}
+
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+  animation: fade 0.7s ease;
+}
+
+.active {
+  display: flex;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+}
+
+p {
+  font-size: 1.2rem;
+  max-width: 350px;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 30px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 999px;
+  background: #ff7eb3;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #ff5e9e;
+}
+
+.heart-btn {
+  font-size: 2rem;
+  background: transparent;
+  box-shadow: none;
+}
+
+.choices {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+textarea {
+  width: 300px;
+  height: 120px;
+  border-radius: 20px;
+  border: none;
+  padding: 15px;
+  resize: none;
+  margin-top: 20px;
+  outline: none;
+  background: rgba(255,255,255,0.9);
+  color: #ff4f8b;
+  font-size: 1rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.falling-heart {
+  position: absolute;
+  top: -20px;
+  font-size: 18px;
+  animation: fall linear forwards;
+  pointer-events: none;
+}
+
+.blackout {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 3s ease;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 1.4rem;
+  text-align: center;
+  padding: 20px;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+  </style>
+</head>
+<body>  <div class="page active" id="page1">
+    <h1>Kinan 💗</h1>
+    <button onclick="nextPage(2)">tap pelan pelan</button>
+  </div>  <div class="page" id="page2">
+    <h1>aku mau bilang</h1>
+    <button onclick="nextPage(3)">lanjut</button>
+  </div>  <div class="page" id="page3">
+    <h1>maafin abiy ya Kinan 🥺</h1>
+    <button onclick="nextPage(4)">next</button>
+  </div>  <div class="page" id="page4">
+    <h1>abiy sayang Kinan 💞</h1>
+    <button class="heart-btn" onclick="nextPage(5)">❤️</button>
+  </div>  <div class="page" id="page5">
+    <h1>jadi mau maafin gaa</h1><div class="choices">
+  <button onclick="notForgiven()">engga di maafin</button>
+  <button onclick="forgiven()">aku maafin</button>
+</div>
+
+<div id="forgiveSection" class="hidden">
+  <textarea id="messageInput" placeholder="isi pesan buat abiy di sini yaa..."></textarea>
+  <br>
+  <button onclick="sendWhatsApp()">kirim ke abiy 💌</button>
+</div>
+
+  </div>  <div class="blackout" id="blackout">
+    <div>
+      abiy tunggu kinan sampai maafin 🥺
+    </div>
+  </div>  <script>
+    function nextPage(pageNumber) {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+
+      document.getElementById('page' + pageNumber).classList.add('active');
+    }
+
+    function forgiven() {
+      document.getElementById('forgiveSection').classList.remove('hidden');
+    }
+
+    function sendWhatsApp() {
+      const phoneNumber = '6289504535703'; // GANTI NOMOR LU
+      const message = document.getElementById('messageInput').value;
+
+      const finalMessage = `Kinan bilang: ${message}`;
+
+      const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(finalMessage)}`;
+
+      window.open(url, '_blank');
+    }
+
+    function notForgiven() {
+      alert('okey, sekali lagi maaf yaa, Kinan boleh pikir pelan pelan, kalo udah, ulang lagi ya buat milih maafin akuu, wopyuuu 💗');
+
+      for (let i = 0; i < 120; i++) {
+        createHeart();
+      }
+
+      setTimeout(() => {
+        const blackout = document.getElementById('blackout');
+        blackout.style.opacity = '1';
+      }, 1500);
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('falling-heart');
+      heart.innerHTML = '💗';
+
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+  </script></body>
+</html>
